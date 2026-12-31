@@ -62,3 +62,125 @@ flowchart LR
     D --> E["📏 Gap Ontology & Vague Lexicon"]
     E --> F["🕸️ Impact Graph & A/B Questions"]
     F --> G["🔐 Client-Side Audit PDF + Hash"]
+```
+
+---
+
+## 🔄 Workflow
+
+```mermaid
+sequenceDiagram
+    actor User as 👤 Team / Client
+    participant UI as 💻 ReqWise Frontend (React)
+    participant API as ⚙️ FastAPI Backend
+    participant LLM as 🧠 Multi-LLM Pipeline
+    participant PDF as 🔐 In-Browser PDF Engine
+
+    User->>UI: 1. Upload / paste brief, chat, or PDF
+    UI->>API: 2. Send sanitized payload
+    API->>API: 3. NFKC cleanup + PII & secret masking
+    API->>LLM: 4. Layered extraction (Groq → OpenAI → OpenRouter → Gemini)
+    LLM-->>API: 5. Quote-backed requirements + gaps + A/B questions
+    API-->>UI: 6. Structured scope JSON + dependency graph
+    User->>UI: 7. Answer 2–4 quick A/B questions & inspect Impact Graph
+    UI->>PDF: 8. Generate SHA-hashed tamper-proof Audit PDF
+    PDF-->>User: 9. Download client sign-off (Zero server storage)
+```
+
+| Step | Stage | Action |
+| :--- | :--- | :--- |
+| ![S1](https://img.shields.io/badge/STEP_1-INPUT-334155?style=flat-square) | **Ingest Brief** | Paste messy WhatsApp/email chats or upload a project brief PDF. |
+| ![S2](https://img.shields.io/badge/STEP_2-PRIVACY-DC2626?style=flat-square) | **Clean & Mask** | Normalizes text (NFKC) and masks PII/credentials before AI processing. |
+| ![S3](https://img.shields.io/badge/STEP_3-VERIFY-2563EB?style=flat-square) | **Extract & Cite** | Multi-LLM fallback extracts requirements tied to exact verbatim quotes. |
+| ![S4](https://img.shields.io/badge/STEP_4-CLARIFY-7C3AED?style=flat-square) | **Resolve Gaps** | Flags vague language and serves **2–4 quick A/B questions** to lock scope. |
+| ![S5](https://img.shields.io/badge/STEP_5-VISUALIZE-0891B2?style=flat-square) | **Inspect Graph** | Explore `requires` and `blocks` dependencies in the interactive Impact Graph. |
+| ![S6](https://img.shields.io/badge/STEP_6-SIGN--OFF-059669?style=flat-square) | **Export Audit PDF** | Download a tamper-proof, hash-verified sign-off PDF directly in-browser. |
+
+---
+
+## 📈 Feasibility, Viability & Scalability
+
+> [!IMPORTANT]
+> **Built for real-world deployment**—lightweight, modular, and resilient against single-provider LLM outages.
+
+### ![Feasibility](https://img.shields.io/badge/FEASIBILITY-HIGH-10B981?style=flat-square)
+- **Proven Stack:** Built on FastAPI + React + Vite—fast to develop, maintain, and deploy on standard free/low-cost tiers (Render/Vercel).
+- **Zero-Storage Privacy:** All Audit PDF generation and hashing happen client-side—no database overhead or sensitive brief retention.
+- **Automated Testing:** Backed by offline `pytest` regression suites and GitHub Actions CI (`backend-ci.yml`).
+
+### ![Viability](https://img.shields.io/badge/VIABILITY-STRONG-3B82F6?style=flat-square)
+- **Low Operating Cost:** Layered LLM routing prioritizes fast, low-cost inference (e.g., Groq) with fallback providers only when needed.
+- **Immediate Adoption:** Works with existing client workflows—paste WhatsApp chats, emails, or PDFs directly with minimal onboarding friction.
+
+### ![Scalability](https://img.shields.io/badge/SCALABILITY-MODULAR-8B5CF6?style=flat-square)
+- **Stateless Backend:** Horizontal scaling is straightforward because no user documents are stored on disk.
+- **Multi-Provider Resilience:** Automatic fallback across Groq, OpenAI-compatible APIs, OpenRouter, and Gemini helps prevent downtime from rate limits.
+- **Extensible Rules Engine:** Domain-specific gap ontologies and lexicons (FinTech, EdTech, SaaS, Govt tenders) can be plugged in without rewriting core logic.
+
+---
+
+## 🌍 Real-World Impact
+
+> [!NOTE]
+> **Who benefits immediately:**
+
+- ![Devs](https://img.shields.io/badge/FREELANCERS_%26_AGENCIES-0F172A?style=flat-square) Helps prevent unpaid scope creep and speeds up client sign-offs.
+- ![Students](https://img.shields.io/badge/HACKATHON_%26_STUDENT_TEAMS-1D4ED8?style=flat-square) Turns vague problem statements into structured, buildable specs in minutes.
+- ![Enterprise](https://img.shields.io/badge/PRODUCT_%26_QA_TEAMS-047857?style=flat-square) Catches missing acceptance criteria and dependency blockers early in the sprint.
+- ![Privacy](https://img.shields.io/badge/DATA_PRIVACY-B91C1C?style=flat-square) Built-in PII masking + zero server storage protects confidential client briefs.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React, Vite, Tailwind CSS, Interactive Impact Graph, Client-side PDF & SHA Hashing |
+| **Backend** | Python 3.11+, FastAPI, Pydantic, Uvicorn |
+| **AI Pipeline** | Groq, OpenAI-compatible API, OpenRouter, Gemini |
+| **DevOps & QA** | Pytest, GitHub Actions CI, Strict `.env` Isolation |
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# 1. Clone repo
+git clone [https://github.com/priyanshu19032007/ReqWise.git](https://github.com/priyanshu19032007/ReqWise.git)
+cd ReqWise
+
+# 2. Setup Backend
+cd backend
+python -m venv .venv
+.venv\Scripts\activate          # Windows (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+cp .env.example .env            # Add your API keys inside backend/.env
+uvicorn app.main:app --reload
+
+# 3. Setup Frontend (new terminal)
+cd ../ReqWise-main
+npm install
+npm run dev
+```
+
+> [!WARNING]
+> **Security Reminder:** Do not commit `backend/.env` or real API keys. Add `GROQ_API_KEY`, `EXTRA_OPENAI_API_KEY`, `OPENROUTER_API_KEY`, and `GEMINI_API_KEY` directly in your hosting platform's **Environment Variables** settings.
+
+---
+
+## 👥 Team CodeX
+
+Built for the **We Code Coders Hackathon**:
+
+| Member | Role | Focus Area |
+| :--- | :--- | :--- |
+| **Priyanshu Barapatre** ([GitHub](https://github.com/priyanshu19032007)) | **Backend Designer** | FastAPI pipeline, layered LLM verification & API architecture |
+| **Saksham** | **Frontend Designer** | UI/UX, React workspace & responsive dashboard design |
+| **Shreyal** | **Graph Lead** | Interactive Impact Graph & dependency visualization |
+| **Bhagyashree** | **Testing Lead** | Automated test suites, edge cases & QA verification |
+
+---
+
+<div align="center">
+  <sub>If ReqWise helped you lock scope faster, drop a ⭐ on this repo!</sub>
+</div>
