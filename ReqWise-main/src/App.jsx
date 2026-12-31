@@ -118,19 +118,20 @@ export default function App() {
   const readinessScore = useMemo(() => {
     if (!analysis) return 0;
     const baseScore = typeof analysis.readiness_score === 'number' ? analysis.readiness_score : 0;
+    const clampedBase = Math.min(100, Math.max(0, Math.round(baseScore)));
     const currentTbc = countTbcFields(brief);
+    if (currentTbc === initialTbcCount) return clampedBase;
     if (initialTbcCount === 0) {
-      return currentTbc === 0 ? Math.max(baseScore, 100) : Math.max(0, baseScore - currentTbc * 10);
+      return Math.max(0, clampedBase - currentTbc * 10);
     }
-    if (currentTbc === initialTbcCount) return baseScore;
     const resolvedDelta = initialTbcCount - currentTbc;
     if (resolvedDelta > 0) {
       return Math.min(
         100,
-        Math.round(baseScore + ((100 - baseScore) * resolvedDelta) / initialTbcCount)
+        Math.round(clampedBase + ((100 - clampedBase) * resolvedDelta) / initialTbcCount)
       );
     }
-    return Math.max(0, Math.round(baseScore * (1 - (currentTbc - initialTbcCount) / 7)));
+    return Math.max(0, Math.round(clampedBase * (1 - (currentTbc - initialTbcCount) / 7)));
   }, [analysis, brief, initialTbcCount]);
 
   const applyAnalysisResult = (data) => {
@@ -230,15 +231,53 @@ export default function App() {
     showToast('Brief approved (v2)');
   };
 
-  const handleExportPdf = () => {
-    exportSignedPdf({
+  const handleExportPdf = async () => {
+    try {
+      await exportSignedPdf({
+        brief,
+        deliverables,
+        readinessScore,
+        clientName: approvedInfo?.clientName,
+        approvedAt: approvedInfo?.timestamp,
+        analysis,
+      });
+      showToast('PDF downloaded');
+    } catch {
+      showToast('Failed to generate PDF');
+    }
+  };
+
+  const handleExportJson = () => {
+    const exportedAtUtc = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const payload = {
+      schema_version: 'reqwise-export-v1',
+      exported_at_utc: exportedAtUtc,
+      project_type: projectType,
+      readiness_score: readinessScore,
+      approved_info: approvedInfo || null,
+      raw_text: rawText,
       brief,
-      deliverables,
-      readinessScore,
-      clientName: approvedInfo?.clientName,
-      approvedAt: approvedInfo?.timestamp,
+      confirmed_items: analysis?.confirmed || [],
+      unclear_items: analysis?.unclear || [],
+      missing_items: analysis?.missing || [],
+      deliverables_checklist: deliverables,
+      client_questions: analysis?.client_questions || [],
+      impact_graph: analysis?.impact_graph || { nodes: [], edges: [] },
+      analysis_result: analysis,
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json',
     });
-    showToast('PDF downloaded');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ReqWise-Brief-${Date.now()}.reqwise.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('JSON exported');
   };
 
   const isGraphTab = Boolean(analysis && activeTab === 'graph');
@@ -267,6 +306,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onOpenSignOff={() => setSignOffOpen(true)}
+        onExportJson={handleExportJson}
         onExportPdf={handleExportPdf}
         approvedInfo={approvedInfo}
       />

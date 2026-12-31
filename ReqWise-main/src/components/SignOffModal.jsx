@@ -25,7 +25,7 @@ export default function SignOffModal({
   if (!isOpen) return null;
 
   const handleConfirmApproval = () => {
-    const timestamp = new Date().toLocaleString();
+    const timestamp = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
     const answersByField = {};
     questions.forEach((q, idx) => {
       const qKey = q.id || `q-${idx}`;
