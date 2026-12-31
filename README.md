@@ -163,9 +163,6 @@ npm install
 npm run dev
 ```
 
-> [!WARNING]
-> **Security Reminder:** Do not commit `backend/.env` or real API keys. Add `GROQ_API_KEY`, `EXTRA_OPENAI_API_KEY`, `OPENROUTER_API_KEY`, and `GEMINI_API_KEY` directly in your hosting platform's **Environment Variables** settings.
-
 ---
 
 ## 👥 Team CodeX
@@ -174,10 +171,10 @@ Built for the **We Code Coders Hackathon**:
 
 | Member | Role | Focus Area |
 | :--- | :--- | :--- |
-| **Priyanshu Barapatre** ([GitHub](https://github.com/priyanshu19032007)) | **Backend Designer** | FastAPI pipeline, layered LLM verification & API architecture |
-| **Saksham** | **Frontend Designer** | UI/UX, React workspace & responsive dashboard design |
 | **Shreyal** | **Graph Lead** | Interactive Impact Graph & dependency visualization |
+| **Saksham** | **Frontend Designer** | UI/UX, React workspace & responsive dashboard design |
 | **Bhagyashree** | **Testing Lead** | Automated test suites, edge cases & QA verification |
+| **Priyanshu Barapatre** ([GitHub](https://github.com/priyanshu19032007)) | **Backend Designer** | FastAPI pipeline, layered LLM verification & API architecture |
 
 ---
 
