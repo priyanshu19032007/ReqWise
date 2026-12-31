@@ -1,6 +1,8 @@
 import { MOCK_ANALYSIS } from '../data/presets';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const RAW_API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const IS_LOCAL_API_URL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(RAW_API_BASE);
+const API_BASE = import.meta.env.PROD && IS_LOCAL_API_URL ? '' : RAW_API_BASE;
 
 const ANALYZE_TEXT_ENDPOINT = `${API_BASE}/api/analyze`;
 const ANALYZE_FILE_ENDPOINT = `${API_BASE}/api/analyze/file`;

@@ -7,7 +7,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.schemas import AnalyzeResponse, AnalyzeTextRequest, HealthResponse, ProjectType
@@ -28,6 +29,11 @@ logger = logging.getLogger("reqwise.api")
 _RATE_LIMITER = InMemoryRateLimiter()
 _RATE_LIMITED_PATHS: frozenset[str] = frozenset({"/api/analyze", "/api/analyze/file"})
 _MULTIPART_OVERHEAD_BYTES = 65536
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "ReqWise-main" / "dist"
+_RESERVED_NON_SPA_EXACT: frozenset[str] = frozenset(
+    {"api", "health", "docs", "redoc", "openapi.json"}
+)
+_RESERVED_NON_SPA_PREFIXES: tuple[str, ...] = ("api/", "docs/")
 
 
 def reset_rate_limiter() -> None:
@@ -326,6 +332,31 @@ def create_app() -> FastAPI:
             result.meta.fallback_mode,
         )
         return result
+
+    if FRONTEND_DIST.exists():
+        dist_root = FRONTEND_DIST.resolve()
+        assets_dir = dist_root / "assets"
+        if assets_dir.is_dir():
+            application.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+        @application.get("/{full_path:path}", include_in_schema=False)
+        def serve_spa(full_path: str) -> FileResponse:
+            """Serve built frontend files when present and fall back to index.html for SPA routes."""
+            if (
+                full_path in _RESERVED_NON_SPA_EXACT
+                or full_path.startswith(_RESERVED_NON_SPA_PREFIXES)
+            ):
+                raise HTTPException(status_code=404, detail="Not found.")
+            if full_path:
+                candidate = (dist_root / full_path).resolve()
+                if not candidate.is_relative_to(dist_root):
+                    raise HTTPException(status_code=404, detail="Not found.")
+                if candidate.is_file():
+                    return FileResponse(candidate)
+            index_file = dist_root / "index.html"
+            if not index_file.is_file():
+                raise HTTPException(status_code=404, detail="Frontend build not found.")
+            return FileResponse(index_file)
 
     return application
 

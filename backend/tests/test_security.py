@@ -11,8 +11,9 @@ import pytest
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.testclient import TestClient
 
+from app import main as app_main
 from app.config import get_settings
-from app.main import app, create_app, reset_rate_limiter
+from app.main import FRONTEND_DIST, app, create_app, reset_rate_limiter
 from app.rules.vague_lexicon import _TBD_TRAILING_PREDICATE_RE
 from app.services.file_parser import UnsupportedFileTypeError, sanitize_filename
 from app.services.layered_pipeline import _get_http_client, reset_cooldowns
@@ -408,14 +409,63 @@ def test_file_upload_masks_pii_before_outbound_llm_calls(
 
 
 def test_registered_routes_and_no_hidden_auth_or_db_persistence() -> None:
-    """Only expected stateless API routes are registered and no auth/DB modules exist."""
+    """Only expected stateless API routes (plus optional SPA static routes) are registered."""
     registered = {
         route.path
         for route in app.routes
         if not route.path.startswith("/openapi")
         and route.path not in {"/docs", "/docs/oauth2-redirect", "/redoc"}
     }
-    assert registered == {"/health", "/api/analyze", "/api/analyze/file"}
+    expected = {"/health", "/api/analyze", "/api/analyze/file"}
+    if FRONTEND_DIST.exists():
+        expected |= {"/assets", "/{full_path:path}"}
+    assert registered == expected
     backend_app_dir = Path(__file__).resolve().parents[1] / "app"
     for unexpected in ("models.py", "db.py", "database.py", "auth.py"):
         assert not (backend_app_dir / unexpected).exists()
+
+
+def test_spa_serving_and_api_precedence(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """SPA static serving serves dist assets/index without overriding /health or /api/*."""
+    dist_dir = tmp_path / "dist"
+    assets_dir = dist_dir / "assets"
+    assets_dir.mkdir(parents=True)
+    (dist_dir / "index.html").write_text("<!doctype html><html><body>ReqWise SPA</body></html>", encoding="utf-8")
+    (assets_dir / "bundle.js").write_text("console.log('reqwise');", encoding="utf-8")
+    secret_outside = tmp_path / "secret.txt"
+    secret_outside.write_text("TOP_SECRET", encoding="utf-8")
+
+    monkeypatch.setattr(app_main, "FRONTEND_DIST", dist_dir)
+    with TestClient(create_app()) as spa_client:
+        root_resp = spa_client.get("/")
+        assert root_resp.status_code == 200
+        assert "ReqWise SPA" in root_resp.text
+        assert "content-security-policy" not in root_resp.headers
+
+        fallback_resp = spa_client.get("/workspace/audit")
+        assert fallback_resp.status_code == 200
+        assert "ReqWise SPA" in fallback_resp.text
+
+        asset_resp = spa_client.get("/assets/bundle.js")
+        assert asset_resp.status_code == 200
+        assert "reqwise" in asset_resp.text
+
+        health_resp = spa_client.get("/health")
+        assert health_resp.status_code == 200
+        assert health_resp.json()["service"] == "reqwise-backend"
+
+        unknown_api = spa_client.get("/api/nonexistent")
+        assert unknown_api.status_code == 404
+        assert "ReqWise SPA" not in unknown_api.text
+
+        traversal_resp = spa_client.get("/%2e%2e/secret.txt")
+        assert traversal_resp.status_code == 404
+        assert "TOP_SECRET" not in traversal_resp.text
+
+    monkeypatch.setattr(app_main, "FRONTEND_DIST", tmp_path / "missing_dist")
+    with TestClient(create_app()) as api_only_client:
+        assert api_only_client.get("/").status_code == 404
+        assert api_only_client.get("/health").status_code == 200
