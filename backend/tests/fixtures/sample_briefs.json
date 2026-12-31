@@ -1,0 +1,37 @@
+[
+  {
+    "id": "brief_1_demo_vague",
+    "label": "Core demo vague website brief",
+    "project_type": "website",
+    "raw_text": "Build a modern website quickly.",
+    "expected_vague_quotes": ["modern", "quickly"]
+  },
+  {
+    "id": "brief_2_hinglish_slang",
+    "label": "Hinglish chat brief with colloquial vague scope traps",
+    "project_type": "website",
+    "raw_text": "Bhai ek modern website banani hai jaldi, sasta aur clean design chahiye with contact form, gallery, etc.",
+    "expected_vague_quotes": ["modern", "jaldi", "sasta", "clean", "etc."]
+  },
+  {
+    "id": "brief_3_partial_concrete",
+    "label": "Partially specified brief with explicit page count, date, budget, URL, and email",
+    "project_type": "website",
+    "raw_text": "Need a 5 pages company site like https://example.com by 15 Feb 2027, budget ₹25,000. Reach me at founder@acme.io.",
+    "expected_vague_quotes": []
+  },
+  {
+    "id": "brief_4_multiline_webapp",
+    "label": "Multi-line email brief for a web app",
+    "project_type": "web_app",
+    "raw_text": "Hi Team,\n\nWe need a customer portal web app with user login, a contact form, and an analytics dashboard.\nPlease keep the interface user-friendly and scalable.\n\nThanks!",
+    "expected_vague_quotes": ["user-friendly", "scalable"]
+  },
+  {
+    "id": "brief_5_short_mobile",
+    "label": "Very short vague mobile app request",
+    "project_type": "mobile_app",
+    "raw_text": "Need simple mobile app asap.",
+    "expected_vague_quotes": ["simple", "asap"]
+  }
+]

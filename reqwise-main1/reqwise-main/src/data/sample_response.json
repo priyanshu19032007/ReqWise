@@ -1,0 +1,110 @@
+{
+  "raw_text": "We need a ₹25,000 merchant dashboard — admin, deployment, and mobile-ready reports.",
+  "project_type": "Merchant Analytics Dashboard",
+  "readiness_score": 68,
+  "copy_ready_chat_message": "Please confirm hosting ownership, payment reconciliation scope, and the deployment acceptance criteria.",
+  "confirmed_items": [
+    {"id":"confirmed-1","title":"Merchant Dashboard","category":"scope","summary":"A dashboard is confirmed.","quote":"merchant dashboard","match_type":"exact","start_idx":10,"end_idx":27},
+    {"id":"confirmed-2","title":"Budget","category":"commercial","summary":"Budget is ₹25,000.","quote":"₹25,000","match_type":"exact","start_idx":12,"end_idx":19},
+    {"id":"confirmed-3","title":"Admin Role","category":"access","summary":"Administrative access is needed.","quote":"admin","match_type":"normalized","start_idx":34,"end_idx":39}
+  ],
+  "unclear_items": [
+    {"id":"unclear-1","title":"Payment data source","category":"integration","reason":"The source system is not identified.","quote":"payment reconciliation","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":null,"start_idx":45,"end_idx":68},
+    {"id":"unclear-2","title":"Hosting ownership","category":"deployment","reason":"Owner for production hosting is unclear.","quote":"hosting","source":"vague_lexicon","demoted_from_confirmed":true,"status_label":"Needs Clarification","suggested_question":"Who owns and pays for production hosting?","start_idx":70,"end_idx":77},
+    {"id":"unclear-3","title":"Mobile breakpoints","category":"responsive","reason":"Required devices are unspecified.","quote":"mobile-ready","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"Which mobile widths must be supported?","start_idx":80,"end_idx":92},
+    {"id":"unclear-4","title":"Report export format","category":"deliverables","reason":"Export format is not stated.","quote":"reports","source":"vague_lexicon","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"Should reports export as PDF or CSV?","start_idx":93,"end_idx":100},
+    {"id":"unclear-5","title":"Data retention period","category":"compliance","reason":"Retention duration is missing.","quote":"data","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"How long should data be retained?","start_idx":101,"end_idx":105},
+    {"id":"unclear-6","title":"SLA target","category":"operations","reason":"Support response time is not defined.","quote":"deployment","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"What uptime and support SLA is required?","start_idx":106,"end_idx":116},
+    {"id":"unclear-7","title":"Merchant permissions","category":"access","reason":"Role matrix is incomplete.","quote":"admin","source":"vague_lexicon","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"Which permissions should each role have?","start_idx":117,"end_idx":122},
+    {"id":"unclear-8","title":"Analytics KPIs","category":"scope","reason":"Success metrics are ambiguous.","quote":"analytics","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"Which KPIs are acceptance-critical?","start_idx":123,"end_idx":131},
+    {"id":"unclear-9","title":"Currency rounding","category":"commercial","reason":"Rounding behavior is unspecified.","quote":"₹25,000","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"What rounding rule applies to currency values?","start_idx":132,"end_idx":139},
+    {"id":"unclear-10","title":"User authentication","category":"security","reason":"Identity provider is unknown.","quote":"admin","source":"llm","demoted_from_confirmed":false,"status_label":"Needs Clarification","suggested_question":"Which identity provider will be used?","start_idx":140,"end_idx":145}
+  ],
+  "missing_items":[
+    {"id":"missing-1","title":"Definition of Done","category":"definition_of_done","description":"Acceptance checklist is missing.","severity":"high","status_label":"Missing"},
+    {"id":"missing-2","title":"Threat model","category":"security","description":"Security risks are not documented.","severity":"high","status_label":"Missing"},
+    {"id":"missing-3","title":"Test environment","category":"deployment","description":"A test environment is not confirmed.","severity":"medium","status_label":"Missing"},
+    {"id":"missing-4","title":"Data dictionary","category":"data","description":"Data fields and ownership are missing.","severity":"medium","status_label":"Missing"}
+  ],
+  "regex_findings":[
+    {"id":"regex-1","rule_id":"BUDGET","kind":"amount","label":"Budget amount","matched_text":"₹25,000","start_idx":12,"end_idx":19}
+  ],
+  "draft_brief":{
+    "title":"Merchant Analytics Dashboard",
+    "project_type":"Merchant Analytics Dashboard",
+    "summary":"A browser-based analytics dashboard with ₹25,000 budget and unresolved deployment, integration, and governance requirements.",
+    "sections":[
+      {"heading":"Confirmed scope","confirmed":["Merchant analytics dashboard","₹25,000 budget","Admin access requirement"],"to_be_confirmed":[]},
+      {"heading":"Technical dependencies","confirmed":[],"to_be_confirmed":["Payment data source","Hosting ownership","Identity provider"]},
+      {"heading":"Deployment / DoD","confirmed":[],"to_be_confirmed":["Production environment","Definition of Done","Test environment"]}
+    ],
+    "markdown":"# Merchant Analytics Dashboard\n\n## Confirmed\n- Dashboard scope\n- ₹25,000 budget\n\n## To Be Confirmed\n- Payment integration\n- Hosting ownership"
+  },
+  "deliverables_checklist":[
+    {"id":"deliverable-1","title":"Dashboard shell","category":"Frontend","status":"confirmed","source":"client_text","related_item_ids":["confirmed-1"]},
+    {"id":"deliverable-2","title":"Merchant KPI widgets","category":"Analytics","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-8"]},
+    {"id":"deliverable-3","title":"Payment reconciliation","category":"Integration","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-1"]},
+    {"id":"deliverable-4","title":"Admin role matrix","category":"Security","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-7"]},
+    {"id":"deliverable-5","title":"Mobile responsive layout","category":"Frontend","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-3"]},
+    {"id":"deliverable-6","title":"PDF report export","category":"Reporting","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-4"]},
+    {"id":"deliverable-7","title":"Data retention policy","category":"Compliance","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-5"]},
+    {"id":"deliverable-8","title":"Deployment runbook","category":"Deployment","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-2","missing-3"]},
+    {"id":"deliverable-9","title":"Automated test suite","category":"Quality","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["missing-3"]},
+    {"id":"deliverable-10","title":"Security threat model","category":"Security","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["missing-2"]},
+    {"id":"deliverable-11","title":"Currency formatting rules","category":"Commercial","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-9"]},
+    {"id":"deliverable-12","title":"SSO integration","category":"Security","status":"to_be_confirmed","source":"rule_baseline","related_item_ids":["unclear-10"]}
+  ],
+  "impact_graph":{
+    "nodes":[
+      {"id":"unclear-1","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Payment data source","kind":"unclear","status":"needs clarification","category":"integration","detail":"The source system is not identified.","blocks_count":3,"blocked_count":0}},
+      {"id":"unclear-2","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Hosting ownership","kind":"unclear","status":"needs clarification","category":"deployment","detail":"Owner for production hosting is unclear.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-3","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Mobile breakpoints","kind":"unclear","status":"needs clarification","category":"responsive","detail":"Required devices are unspecified.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-4","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Report export format","kind":"unclear","status":"needs clarification","category":"deliverables","detail":"Export format is not stated.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-5","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Data retention period","kind":"unclear","status":"needs clarification","category":"compliance","detail":"Retention duration is missing.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-6","type":"unclear","position":{"x":0,"y":0},"data":{"label":"SLA target","kind":"unclear","status":"needs clarification","category":"operations","detail":"Support response time is not defined.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-7","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Merchant permissions","kind":"unclear","status":"needs clarification","category":"access","detail":"Role matrix is incomplete.","blocks_count":2,"blocked_count":0}},
+      {"id":"unclear-8","type":"unclear","position":{"x":0,"y":0},"data":{"label":"Analytics KPIs","kind":"unclear","status":"needs clarification","category":"scope","detail":"Success metrics are ambiguous.","blocks_count":2,"blocked_count":0}},
+      {"id":"missing-1","type":"missing","position":{"x":0,"y":0},"data":{"label":"Definition of Done","kind":"missing","status":"missing","category":"definition_of_done","detail":"Acceptance checklist is missing.","blocks_count":4,"blocked_count":0}},
+      {"id":"missing-2","type":"missing","position":{"x":0,"y":0},"data":{"label":"Threat model","kind":"missing","status":"missing","category":"security","detail":"Security risks are not documented.","blocks_count":3,"blocked_count":0}},
+      {"id":"missing-3","type":"missing","position":{"x":0,"y":0},"data":{"label":"Test environment","kind":"missing","status":"missing","category":"deployment","detail":"A test environment is not confirmed.","blocks_count":3,"blocked_count":0}},
+      {"id":"missing-4","type":"missing","position":{"x":0,"y":0},"data":{"label":"Data dictionary","kind":"missing","status":"missing","category":"data","detail":"Data fields and ownership are missing.","blocks_count":2,"blocked_count":0}},
+      {"id":"deliverable-1","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Dashboard shell","kind":"deliverable","status":"confirmed","category":"Frontend","detail":"Source: Client text","blocks_count":0,"blocked_count":0}},
+      {"id":"deliverable-2","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Merchant KPI widgets","kind":"deliverable","status":"to_be_confirmed","category":"Analytics","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-3","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Payment reconciliation","kind":"deliverable","status":"to_be_confirmed","category":"Integration","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":3}},
+      {"id":"deliverable-4","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Admin role matrix","kind":"deliverable","status":"to_be_confirmed","category":"Security","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-5","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Mobile responsive layout","kind":"deliverable","status":"to_be_confirmed","category":"Frontend","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-6","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"PDF report export","kind":"deliverable","status":"to_be_confirmed","category":"Reporting","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-7","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Data retention policy","kind":"deliverable","status":"to_be_confirmed","category":"Compliance","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-8","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Deployment runbook","kind":"deliverable","status":"to_be_confirmed","category":"Deployment / DoD","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":3}},
+      {"id":"deliverable-9","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Automated test suite","kind":"deliverable","status":"to_be_confirmed","category":"Quality","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":3}},
+      {"id":"deliverable-10","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Security threat model","kind":"deliverable","status":"to_be_confirmed","category":"Security","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":3}},
+      {"id":"deliverable-11","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"Currency formatting rules","kind":"deliverable","status":"to_be_confirmed","category":"Commercial","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}},
+      {"id":"deliverable-12","type":"deliverable","position":{"x":0,"y":0},"data":{"label":"SSO integration","kind":"deliverable","status":"to_be_confirmed","category":"Security","detail":"Source: Baseline rule","blocks_count":0,"blocked_count":2}}
+    ],
+    "edges":[
+      {"id":"e1","source":"unclear-1","target":"deliverable-2","label":"requires","type":"smoothstep","animated":true},{"id":"e2","source":"unclear-1","target":"deliverable-3","label":"requires","type":"smoothstep","animated":true},{"id":"e3","source":"unclear-1","target":"deliverable-11","label":"requires","type":"smoothstep","animated":true},{"id":"e4","source":"unclear-2","target":"deliverable-8","label":"requires","type":"smoothstep","animated":true},{"id":"e5","source":"unclear-2","target":"deliverable-9","label":"requires","type":"smoothstep","animated":true},{"id":"e6","source":"unclear-3","target":"deliverable-5","label":"requires","type":"smoothstep","animated":true},{"id":"e7","source":"unclear-3","target":"deliverable-6","label":"requires","type":"smoothstep","animated":true},{"id":"e8","source":"unclear-4","target":"deliverable-6","label":"requires","type":"smoothstep","animated":true},{"id":"e9","source":"unclear-4","target":"deliverable-2","label":"requires","type":"smoothstep","animated":true},{"id":"e10","source":"unclear-5","target":"deliverable-7","label":"requires","type":"smoothstep","animated":true},{"id":"e11","source":"unclear-5","target":"deliverable-3","label":"requires","type":"smoothstep","animated":true},{"id":"e12","source":"unclear-6","target":"deliverable-8","label":"requires","type":"smoothstep","animated":true},{"id":"e13","source":"unclear-6","target":"deliverable-9","label":"requires","type":"smoothstep","animated":true},{"id":"e14","source":"unclear-7","target":"deliverable-4","label":"requires","type":"smoothstep","animated":true},{"id":"e15","source":"unclear-7","target":"deliverable-12","label":"requires","type":"smoothstep","animated":true},{"id":"e16","source":"unclear-8","target":"deliverable-2","label":"requires","type":"smoothstep","animated":true},{"id":"e17","source":"unclear-8","target":"deliverable-6","label":"requires","type":"smoothstep","animated":true},{"id":"e18","source":"missing-1","target":"deliverable-8","label":"blocks","type":"smoothstep","animated":true},{"id":"e19","source":"missing-1","target":"deliverable-9","label":"blocks","type":"smoothstep","animated":true},{"id":"e20","source":"missing-1","target":"deliverable-10","label":"blocks","type":"smoothstep","animated":true},{"id":"e21","source":"missing-1","target":"deliverable-12","label":"blocks","type":"smoothstep","animated":true},{"id":"e22","source":"missing-2","target":"deliverable-10","label":"blocks","type":"smoothstep","animated":true},{"id":"e23","source":"missing-2","target":"deliverable-4","label":"blocks","type":"smoothstep","animated":true},{"id":"e24","source":"missing-2","target":"deliverable-12","label":"blocks","type":"smoothstep","animated":true},{"id":"e25","source":"missing-3","target":"deliverable-8","label":"blocks","type":"smoothstep","animated":true},{"id":"e26","source":"missing-3","target":"deliverable-9","label":"blocks","type":"smoothstep","animated":true},{"id":"e27","source":"missing-3","target":"deliverable-10","label":"blocks","type":"smoothstep","animated":true},{"id":"e28","source":"missing-4","target":"deliverable-3","label":"blocks","type":"smoothstep","animated":true},{"id":"e29","source":"missing-4","target":"deliverable-7","label":"blocks","type":"smoothstep","animated":true},{"id":"e30","source":"unclear-9","target":"deliverable-11","label":"requires","type":"smoothstep","animated":true},{"id":"e31","source":"unclear-9","target":"deliverable-3","label":"requires","type":"smoothstep","animated":true},{"id":"e32","source":"unclear-10","target":"deliverable-12","label":"requires","type":"smoothstep","animated":true},{"id":"e33","source":"unclear-10","target":"deliverable-4","label":"requires","type":"smoothstep","animated":true},{"id":"e34","source":"unclear-1","target":"deliverable-7","label":"requires","type":"smoothstep","animated":true},{"id":"e35","source":"unclear-2","target":"deliverable-12","label":"requires","type":"smoothstep","animated":true},{"id":"e36","source":"unclear-3","target":"deliverable-9","label":"requires","type":"smoothstep","animated":true},{"id":"e37","source":"unclear-4","target":"deliverable-7","label":"requires","type":"smoothstep","animated":true},{"id":"e38","source":"unclear-5","target":"deliverable-10","label":"requires","type":"smoothstep","animated":true},{"id":"e39","source":"unclear-6","target":"deliverable-10","label":"requires","type":"smoothstep","animated":true},{"id":"e40","source":"unclear-7","target":"deliverable-5","label":"requires","type":"smoothstep","animated":true},{"id":"e41","source":"unclear-8","target":"deliverable-11","label":"requires","type":"smoothstep","animated":true},{"id":"e42","source":"missing-1","target":"deliverable-3","label":"blocks","type":"smoothstep","animated":true},{"id":"e43","source":"missing-2","target":"deliverable-7","label":"blocks","type":"smoothstep","animated":true},{"id":"e44","source":"missing-3","target":"deliverable-11","label":"blocks","type":"smoothstep","animated":true}
+    ]
+  },
+  "quick_questions":[
+    {"id":"question-1","target_item_id":"unclear-1","question":"Which payment system should feed reconciliation?","category":"integration","options":[{"key":"A","label":"Razorpay","description":"Use Razorpay settlements"},{"key":"B","label":"Bank statement","description":"Import statement data"}],"blocks_count":3,"blocked_deliverables":["deliverable-2","deliverable-3","deliverable-11"]},
+    {"id":"question-2","target_item_id":"unclear-2","question":"Who owns production hosting?","category":"deployment","options":[{"key":"A","label":"Client","description":"Client-managed infrastructure"},{"key":"B","label":"ReqWise","description":"Managed by the delivery team"}],"blocks_count":2,"blocked_deliverables":["deliverable-8","deliverable-12"]},
+    {"id":"question-3","target_item_id":"unclear-3","question":"Which mobile breakpoints are required?","category":"responsive","options":[],"blocks_count":2,"blocked_deliverables":["deliverable-5","deliverable-9"]},
+    {"id":"question-4","target_item_id":"missing-1","question":"Which acceptance criteria are mandatory?","category":"definition_of_done","options":[{"key":"A","label":"Technical","description":"Automated checks and deployment"},{"key":"B","label":"Executive","description":"Client approval and sign-off"}],"blocks_count":4,"blocked_deliverables":["deliverable-8","deliverable-9","deliverable-10","deliverable-3"]}
+  ],
+  "meta":{
+    "analysis_mode":"hybrid",
+    "model":"reqwise-verifier-v1",
+    "verifier_demoted_count":1,
+    "processing_time_ms":842,
+    "char_count":145,
+    "source_type":"client_text",
+    "stateless_privacy":"No source text stored",
+    "stateless_verified":true,
+    "processed_at_utc":"2026-12-30T09:03:21Z",
+    "fallback_mode":false,
+    "llm_retries_used":0,
+    "pipeline_steps_executed":["extract","verify","impact_graph"],
+    "pii_masked_count":0,
+    "warnings":[]
+  }
+}

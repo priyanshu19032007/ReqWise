@@ -1,0 +1,748 @@
+{
+  "raw_text": "Build a modern website quickly.",
+  "project_type": "website",
+  "readiness_score": 0,
+  "confirmed_items": [],
+  "unclear_items": [
+    {
+      "start_idx": 8,
+      "end_idx": 14,
+      "id": "unc_1",
+      "title": "Ambiguous Term: 'modern'",
+      "category": "pages_scope",
+      "reason": "Subjective visual term ('modern') requires concrete layout or style references.",
+      "quote": "modern",
+      "source": "vague_lexicon",
+      "demoted_from_confirmed": false,
+      "status_label": "Needs Clarification",
+      "suggested_question": null
+    },
+    {
+      "start_idx": 23,
+      "end_idx": 30,
+      "id": "unc_2",
+      "title": "Ambiguous Term: 'quickly'",
+      "category": "timeline_deadline",
+      "reason": "Subjective delivery speed ('quickly') lacks a concrete target date or milestone schedule.",
+      "quote": "quickly",
+      "source": "vague_lexicon",
+      "demoted_from_confirmed": false,
+      "status_label": "Needs Clarification",
+      "suggested_question": null
+    }
+  ],
+  "missing_items": [
+    {
+      "id": "miss_pages_scope",
+      "title": "Pages / Screen Scope",
+      "category": "pages_scope",
+      "description": "Exact list of pages (e.g., Home, About, Services, Contact) is not confirmed.",
+      "severity": "high",
+      "status_label": "To Be Confirmed"
+    },
+    {
+      "id": "miss_core_features",
+      "title": "Core Features & Workflows",
+      "category": "core_features",
+      "description": "Interactive features (forms, CMS, booking, payments) are not specified.",
+      "severity": "high",
+      "status_label": "To Be Confirmed"
+    },
+    {
+      "id": "miss_content_owner",
+      "title": "Content & Brand Asset Owner",
+      "category": "content_owner",
+      "description": "Who supplies final copy, logo, and imagery—and when—is not confirmed.",
+      "severity": "medium",
+      "status_label": "To Be Confirmed"
+    },
+    {
+      "id": "miss_timeline_deadline",
+      "title": "Timeline & Launch Deadline",
+      "category": "timeline_deadline",
+      "description": "Target launch date and milestone review dates are missing or subjective.",
+      "severity": "high",
+      "status_label": "To Be Confirmed"
+    },
+    {
+      "id": "miss_definition_of_done",
+      "title": "Definition of Done & Deployment",
+      "category": "definition_of_done",
+      "description": "Hosting ownership, responsive breakpoints, SEO basics, and acceptance criteria are not confirmed.",
+      "severity": "medium",
+      "status_label": "To Be Confirmed"
+    }
+  ],
+  "regex_findings": [],
+  "draft_brief": {
+    "title": "Website Project Scope Brief",
+    "project_type": "website",
+    "summary": "No concrete scope requirements verified yet for this website. All 5 mandatory scope areas remain To Be Confirmed.",
+    "sections": [
+      {
+        "heading": "Pages & Screen Scope",
+        "confirmed": [],
+        "to_be_confirmed": [
+          "To Be Confirmed — Exact list of pages (e.g., Home, About, Services, Contact) is not confirmed.",
+          "To Be Confirmed — \"modern\" (Subjective visual term ('modern') requires concrete layout or style references.)"
+        ]
+      },
+      {
+        "heading": "Core Features & Integrations",
+        "confirmed": [],
+        "to_be_confirmed": [
+          "To Be Confirmed — Interactive features (forms, CMS, booking, payments) are not specified."
+        ]
+      },
+      {
+        "heading": "Content & Asset Ownership",
+        "confirmed": [],
+        "to_be_confirmed": [
+          "To Be Confirmed — Who supplies final copy, logo, and imagery—and when—is not confirmed."
+        ]
+      },
+      {
+        "heading": "Timeline & Target Deadline",
+        "confirmed": [],
+        "to_be_confirmed": [
+          "To Be Confirmed — Target launch date and milestone review dates are missing or subjective.",
+          "To Be Confirmed — \"quickly\" (Subjective delivery speed ('quickly') lacks a concrete target date or milestone schedule.)"
+        ]
+      },
+      {
+        "heading": "Definition of Done & Handoff",
+        "confirmed": [],
+        "to_be_confirmed": [
+          "To Be Confirmed — Hosting ownership, responsive breakpoints, SEO basics, and acceptance criteria are not confirmed."
+        ]
+      }
+    ],
+    "markdown": "# Website Project Scope Brief\n\nNo concrete scope requirements verified yet for this website. All 5 mandatory scope areas remain To Be Confirmed.\n\n## Pages & Screen Scope\n- [To Be Confirmed] Exact list of pages (e.g., Home, About, Services, Contact) is not confirmed.\n- [To Be Confirmed] \"modern\" (Subjective visual term ('modern') requires concrete layout or style references.)\n\n## Core Features & Integrations\n- [To Be Confirmed] Interactive features (forms, CMS, booking, payments) are not specified.\n\n## Content & Asset Ownership\n- [To Be Confirmed] Who supplies final copy, logo, and imagery—and when—is not confirmed.\n\n## Timeline & Target Deadline\n- [To Be Confirmed] Target launch date and milestone review dates are missing or subjective.\n- [To Be Confirmed] \"quickly\" (Subjective delivery speed ('quickly') lacks a concrete target date or milestone schedule.)\n\n## Definition of Done & Handoff\n- [To Be Confirmed] Hosting ownership, responsive breakpoints, SEO basics, and acceptance criteria are not confirmed."
+  },
+  "deliverables_checklist": [
+    {
+      "id": "deliv_ia",
+      "title": "Information Architecture & Sitemap",
+      "category": "design",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_pages_scope",
+        "unc_1"
+      ]
+    },
+    {
+      "id": "deliv_ui",
+      "title": "Core Page / Screen UI Implementation",
+      "category": "frontend",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_pages_scope",
+        "unc_1"
+      ]
+    },
+    {
+      "id": "deliv_features",
+      "title": "Core Interactive Features & Integrations",
+      "category": "backend",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_core_features"
+      ]
+    },
+    {
+      "id": "deliv_flows",
+      "title": "Primary User Workflow Implementation",
+      "category": "frontend",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_core_features"
+      ]
+    },
+    {
+      "id": "deliv_content",
+      "title": "Copy, Brand Assets & Content Integration",
+      "category": "content",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_content_owner"
+      ]
+    },
+    {
+      "id": "deliv_milestones",
+      "title": "Delivery Schedule & Milestone Plan",
+      "category": "planning",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_timeline_deadline",
+        "unc_2"
+      ]
+    },
+    {
+      "id": "deliv_qa_deploy",
+      "title": "QA Sign-Off & Production Deployment",
+      "category": "qa",
+      "status": "to_be_confirmed",
+      "source": "rule_baseline",
+      "related_item_ids": [
+        "miss_definition_of_done"
+      ]
+    }
+  ],
+  "impact_graph": {
+    "nodes": [
+      {
+        "id": "unc_1",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 0.0
+        },
+        "data": {
+          "label": "Ambiguous Term: 'modern'",
+          "kind": "unclear",
+          "status": "Needs Clarification",
+          "category": "pages_scope",
+          "detail": "Subjective visual term ('modern') requires concrete layout or style references.",
+          "blocks_count": 2,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "unc_2",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 130.0
+        },
+        "data": {
+          "label": "Ambiguous Term: 'quickly'",
+          "kind": "unclear",
+          "status": "Needs Clarification",
+          "category": "timeline_deadline",
+          "detail": "Subjective delivery speed ('quickly') lacks a concrete target date or milestone schedule.",
+          "blocks_count": 7,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "miss_pages_scope",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 260.0
+        },
+        "data": {
+          "label": "Pages / Screen Scope",
+          "kind": "missing",
+          "status": "To Be Confirmed",
+          "category": "pages_scope",
+          "detail": "Exact list of pages (e.g., Home, About, Services, Contact) is not confirmed.",
+          "blocks_count": 2,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "miss_core_features",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 390.0
+        },
+        "data": {
+          "label": "Core Features & Workflows",
+          "kind": "missing",
+          "status": "To Be Confirmed",
+          "category": "core_features",
+          "detail": "Interactive features (forms, CMS, booking, payments) are not specified.",
+          "blocks_count": 2,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "miss_content_owner",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 520.0
+        },
+        "data": {
+          "label": "Content & Brand Asset Owner",
+          "kind": "missing",
+          "status": "To Be Confirmed",
+          "category": "content_owner",
+          "detail": "Who supplies final copy, logo, and imagery—and when—is not confirmed.",
+          "blocks_count": 1,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "miss_timeline_deadline",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 650.0
+        },
+        "data": {
+          "label": "Timeline & Launch Deadline",
+          "kind": "missing",
+          "status": "To Be Confirmed",
+          "category": "timeline_deadline",
+          "detail": "Target launch date and milestone review dates are missing or subjective.",
+          "blocks_count": 7,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "miss_definition_of_done",
+        "type": "default",
+        "position": {
+          "x": 50.0,
+          "y": 780.0
+        },
+        "data": {
+          "label": "Definition of Done & Deployment",
+          "kind": "missing",
+          "status": "To Be Confirmed",
+          "category": "definition_of_done",
+          "detail": "Hosting ownership, responsive breakpoints, SEO basics, and acceptance criteria are not confirmed.",
+          "blocks_count": 1,
+          "blocked_count": 0
+        }
+      },
+      {
+        "id": "deliv_ia",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 0.0
+        },
+        "data": {
+          "label": "Information Architecture & Sitemap",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "design",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 4
+        }
+      },
+      {
+        "id": "deliv_ui",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 130.0
+        },
+        "data": {
+          "label": "Core Page / Screen UI Implementation",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "frontend",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 4
+        }
+      },
+      {
+        "id": "deliv_features",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 260.0
+        },
+        "data": {
+          "label": "Core Interactive Features & Integrations",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "backend",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 3
+        }
+      },
+      {
+        "id": "deliv_flows",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 390.0
+        },
+        "data": {
+          "label": "Primary User Workflow Implementation",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "frontend",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 3
+        }
+      },
+      {
+        "id": "deliv_content",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 520.0
+        },
+        "data": {
+          "label": "Copy, Brand Assets & Content Integration",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "content",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 3
+        }
+      },
+      {
+        "id": "deliv_milestones",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 650.0
+        },
+        "data": {
+          "label": "Delivery Schedule & Milestone Plan",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "planning",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 2
+        }
+      },
+      {
+        "id": "deliv_qa_deploy",
+        "type": "default",
+        "position": {
+          "x": 420.0,
+          "y": 780.0
+        },
+        "data": {
+          "label": "QA Sign-Off & Production Deployment",
+          "kind": "deliverable",
+          "status": "to_be_confirmed",
+          "category": "qa",
+          "detail": "Source: rule_baseline",
+          "blocks_count": 0,
+          "blocked_count": 3
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_unc_1_deliv_ia",
+        "source": "unc_1",
+        "target": "deliv_ia",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_1_deliv_ui",
+        "source": "unc_1",
+        "target": "deliv_ui",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_ia",
+        "source": "unc_2",
+        "target": "deliv_ia",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_ui",
+        "source": "unc_2",
+        "target": "deliv_ui",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_features",
+        "source": "unc_2",
+        "target": "deliv_features",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_flows",
+        "source": "unc_2",
+        "target": "deliv_flows",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_content",
+        "source": "unc_2",
+        "target": "deliv_content",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_milestones",
+        "source": "unc_2",
+        "target": "deliv_milestones",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_unc_2_deliv_qa_deploy",
+        "source": "unc_2",
+        "target": "deliv_qa_deploy",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_pages_scope_deliv_ia",
+        "source": "miss_pages_scope",
+        "target": "deliv_ia",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_pages_scope_deliv_ui",
+        "source": "miss_pages_scope",
+        "target": "deliv_ui",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_core_features_deliv_features",
+        "source": "miss_core_features",
+        "target": "deliv_features",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_core_features_deliv_flows",
+        "source": "miss_core_features",
+        "target": "deliv_flows",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_content_owner_deliv_content",
+        "source": "miss_content_owner",
+        "target": "deliv_content",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_ia",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_ia",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_ui",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_ui",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_features",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_features",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_flows",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_flows",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_content",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_content",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_milestones",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_milestones",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_timeline_deadline_deliv_qa_deploy",
+        "source": "miss_timeline_deadline",
+        "target": "deliv_qa_deploy",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      },
+      {
+        "id": "edge_miss_definition_of_done_deliv_qa_deploy",
+        "source": "miss_definition_of_done",
+        "target": "deliv_qa_deploy",
+        "label": "blocks",
+        "type": "smoothstep",
+        "animated": true
+      }
+    ]
+  },
+  "quick_questions": [
+    {
+      "id": "qq_unc_2",
+      "target_item_id": "unc_2",
+      "question": "You mentioned \"quickly\" — what launch timeline works best for V1?",
+      "category": "timeline_deadline",
+      "options": [
+        {
+          "key": "A",
+          "label": "Fixed target date within 2–4 weeks",
+          "description": "Locks scope strictly to V1 essentials."
+        },
+        {
+          "key": "B",
+          "label": "Phased rollout over 4–8 weeks",
+          "description": "Allows iterative milestone reviews."
+        }
+      ],
+      "blocks_count": 7,
+      "blocked_deliverables": [
+        "deliv_ia",
+        "deliv_ui",
+        "deliv_features",
+        "deliv_flows",
+        "deliv_content",
+        "deliv_milestones",
+        "deliv_qa_deploy"
+      ]
+    },
+    {
+      "id": "qq_miss_core_features",
+      "target_item_id": "miss_core_features",
+      "question": "Which interactive capability is mandatory for V1?",
+      "category": "core_features",
+      "options": [
+        {
+          "key": "A",
+          "label": "Lead capture / contact form only",
+          "description": "Lightweight static or form workflow."
+        },
+        {
+          "key": "B",
+          "label": "Auth, database, or payment checkout",
+          "description": "Full dynamic backend integration."
+        }
+      ],
+      "blocks_count": 2,
+      "blocked_deliverables": [
+        "deliv_features",
+        "deliv_flows"
+      ]
+    },
+    {
+      "id": "qq_unc_1",
+      "target_item_id": "unc_1",
+      "question": "You mentioned \"modern\" — which visual direction & layout scope fits best?",
+      "category": "pages_scope",
+      "options": [
+        {
+          "key": "A",
+          "label": "Clean minimalist 4–5 page template",
+          "description": "Fast build using shared reference links."
+        },
+        {
+          "key": "B",
+          "label": "Custom branded design system",
+          "description": "Bespoke UI components with brand guidelines."
+        }
+      ],
+      "blocks_count": 2,
+      "blocked_deliverables": [
+        "deliv_ia",
+        "deliv_ui"
+      ]
+    },
+    {
+      "id": "qq_miss_content_owner",
+      "target_item_id": "miss_content_owner",
+      "question": "Who will provide the final copy, logo, and images?",
+      "category": "content_owner",
+      "options": [
+        {
+          "key": "A",
+          "label": "Client provides all final assets",
+          "description": "Ready before UI build starts."
+        },
+        {
+          "key": "B",
+          "label": "Agency drafts placeholder/AI copy",
+          "description": "Added as separate copywriting deliverable."
+        }
+      ],
+      "blocks_count": 1,
+      "blocked_deliverables": [
+        "deliv_content"
+      ]
+    }
+  ],
+  "copy_ready_chat_message": "Thanks for reaching out about your website! To lock down an accurate timeline and quote without guesswork, could you reply A or B on these quick points?\n\n1. You mentioned \"quickly\" — what launch timeline works best for V1?\n   A) Fixed target date within 2–4 weeks  |  B) Phased rollout over 4–8 weeks\n2. Which interactive capability is mandatory for V1?\n   A) Lead capture / contact form only  |  B) Auth, database, or payment checkout\n3. You mentioned \"modern\" — which visual direction & layout scope fits best?\n   A) Clean minimalist 4–5 page template  |  B) Custom branded design system\n4. Who will provide the final copy, logo, and images?\n   A) Client provides all final assets  |  B) Agency drafts placeholder/AI copy\n\nReply with quick letters (e.g., 1A, 2B) and I will share a locked scope & timeline!",
+  "meta": {
+    "analysis_mode": "rules_fallback",
+    "model": null,
+    "verifier_demoted_count": 0,
+    "processing_time_ms": 76.59,
+    "char_count": 31,
+    "source_type": "text",
+    "stateless_privacy": true,
+    "stateless_verified": true,
+    "processed_at_utc": "2026-12-29T13:13:34.015404+00:00",
+    "fallback_mode": true,
+    "llm_retries_used": 0,
+    "pipeline_steps_executed": [
+      "quote_match",
+      "vague_lexicon",
+      "gap_checklist",
+      "impact_graph"
+    ],
+    "layer_mode": "relay",
+    "layers_executed": [],
+    "layers_skipped": [
+      "groq:unconfigured",
+      "extra:unconfigured",
+      "openrouter:unconfigured"
+    ],
+    "layer_trace": [],
+    "change_log": [],
+    "pii_masked_count": 0,
+    "warnings": [
+      "No relay LLM layer succeeded; executed deterministic fallback mode."
+    ]
+  }
+}
