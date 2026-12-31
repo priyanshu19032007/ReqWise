@@ -2,7 +2,7 @@
 
 <!-- Animated ReqWise ✅ Typing Header -->
 <a href="https://github.com/priyanshu19032007/ReqWise">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=40&duration=2500&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&height=70&lines=ReqWise+%E2%9C%85;Proof-First+Scope+Verification+%E2%9C%85" alt="ReqWise Animated Header" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=44&duration=2500&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&height=70&lines=ReqWise+%E2%9C%85" alt="ReqWise Animated Header" />
 </a>
 
 *Turning messy client chats, briefs, and PDFs into quote-backed project plans, dependency graphs, and tamper-proof audit sign-offs.*
