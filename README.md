@@ -1,45 +1,52 @@
 <div align="center">
 
-<!-- Animated Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e293b,100:38bdf8&height=180&section=header&text=ReqWise&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Proof-First%20Scope%20Verification%20%26%20Client%20Sign-Off%20Engine&descAlignY=58&descSize=18" width="100%"/>
+# ⚡ ReqWise
+### **Proof-First Scope Verification & Client Sign-Off Engine**
 
-<!-- Dynamic Badges -->
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
-</p>
+*Turning messy client chats, briefs, and PDFs into quote-backed project plans, dependency graphs, and tamper-proof audit sign-offs.*
 
-<p align="center">
-  <a href="#-key-features">Features</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-project-structure">Structure</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-team-codex">Team</a>
-</p>
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Zero Storage](https://img.shields.io/badge/Privacy-Zero_Server_Storage-10B981?style=for-the-badge&logo=shield&logoColor=white)
+
+<br/>
+
+[Key Features](#-key-features) •
+[Architecture](#-system-architecture) •
+[Workflow](#-workflow) •
+[Feasibility & Scalability](#-feasibility-viability--scalability) •
+[Impact](#-real-world-impact) •
+[Quick Start](#-quick-start) •
+[Team](#-team-codex)
 
 </div>
 
 ---
 
-## 📌 Overview
+## 📌 Problem Statement
 
-**ReqWise** is a proof-first scope verification tool that turns messy client chats, briefs, and PDFs into clear, structured project plans backed by **exact verbatim quotes**. It flags vague or missing details, generates **2–4 quick A/B questions** to close gaps fast, visualizes requirement dependencies via an **interactive impact graph**, and exports tamper-proof **audit PDFs** with zero server-side storage.
+> [!CAUTION]
+> **Why projects fail before coding even starts:** Freelancers, agencies, and student teams lose hours to vague client briefs (*"make it fast"*, *"modern UI"*, *"similar to Uber"*). Unverified assumptions lead to **scope creep**, **missed deadlines**, and **billing disputes**.
 
 ---
 
 ## ✨ Key Features
 
-- **Quote-Backed Verification:** Every extracted requirement is anchored directly to exact source quotes from the client brief—no hallucinated scope.
-- **Vague & Gap Detection:** Automatically flags ambiguous language, missing acceptance criteria, and hidden blockers using a layered ontology and lexicon pipeline.
-- **Quick A/B Clarifications:** Generates 2–4 concise A/B questions so teams can resolve ambiguities and lock scope in minutes.
-- **Interactive Impact Graph:** Visualizes `requires` and `blocks` dependencies across deliverables and requirements so downstream risks are immediately visible.
-- **PII & Secret Masking:** Automatically redacts sensitive user data and credentials before processing through LLM layers.
-- **Tamper-Proof Audit PDF:** Generates client-ready sign-off PDFs with embedded audit hashes directly in the browser—no persistent server storage required.
-- **Multi-LLM Fallback Pipeline:** Supports layered execution across Groq, OpenAI-compatible endpoints, OpenRouter, and Gemini for reliable inference.
+> [!TIP]
+> **Core Differentiator:** Every single requirement in ReqWise is **proof-first**—anchored to exact verbatim quotes from the client brief so nothing is hallucinated or assumed.
+
+| Feature | What It Does | Why It Matters |
+| :--- | :--- | :--- |
+| ![Quote](https://img.shields.io/badge/01-QUOTE--BACKED-2563EB?style=flat-square) | Anchors every extracted requirement to **exact source quotes** | Eliminates hallucinated or unverified scope |
+| ![Gap](https://img.shields.io/badge/02-GAP_DETECTION-D97706?style=flat-square) | Flags vague terms, missing acceptance criteria & hidden blockers via a layered ontology | Catches risky requirements before dev starts |
+| ![AB](https://img.shields.io/badge/03-A/B_QUESTIONS-7C3AED?style=flat-square) | Generates **2–4 crisp A/B clarification questions** to close ambiguities fast | Cuts back-and-forth client emails dramatically |
+| ![Graph](https://img.shields.io/badge/04-IMPACT_GRAPH-0891B2?style=flat-square) | Interactive dependency graph showing `requires` and `blocks` chains | Reveals downstream blockers at a glance |
+| ![PII](https://img.shields.io/badge/05-PII_MASKING-DC2626?style=flat-square) | Redacts sensitive user data & credentials before LLM processing | Keeps client briefs safe & compliant |
+| ![PDF](https://img.shields.io/badge/06-AUDIT_PDF-059669?style=flat-square) | Generates **tamper-proof sign-off PDFs** with embedded hashes in-browser | Instant client approval with zero server storage |
 
 ---
 
@@ -47,9 +54,9 @@
 
 ```mermaid
 flowchart LR
-    A[Client Brief / Chat / PDF] --> B[File Parser & NFKC Cleanup]
-    B --> C[PII & Secret Masking]
-    C --> D[Layered LLM Reader & Verifier]
-    D --> E[Gap Ontology & Vague Lexicon]
-    E --> F[Impact Graph & A/B Questions]
-    F --> G[Tamper-Proof Audit PDF]
+    A["📄 Client Brief / Chat / PDF"] --> B["🧹 NFKC Cleanup & Parser"]
+    B --> C["🛡️ PII & Secret Masking"]
+    C --> D["🧠 Layered LLM Pipeline\n(Groq → OpenAI → OpenRouter → Gemini)"]
+    D --> E["📏 Gap Ontology & Vague Lexicon"]
+    E --> F["🕸️ Impact Graph & A/B Questions"]
+    F --> G["🔐 Client-Side Audit PDF + Hash"]
